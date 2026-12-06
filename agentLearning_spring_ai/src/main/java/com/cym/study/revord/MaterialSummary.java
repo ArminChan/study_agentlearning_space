@@ -1,4 +1,4 @@
-package com.cym.study;
+package com.cym.study.revord;
 
 import java.util.List;
 

@@ -22,11 +22,17 @@
         <java.version>21</java.version>
         <spring-ai.version>2.0.2</spring-ai.version>
         <mybatis-plus.version>3.5.17</mybatis-plus.version>
+        <springdoc-openapi.version>3.0.3</springdoc-openapi.version>
     </properties>
 
     <!-- 只管理版本，不向所有子模块强制引入依赖 -->
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc-openapi.version}</version>
+            </dependency>
             <dependency>
                 <groupId>org.springframework.ai</groupId>
                 <artifactId>spring-ai-bom</artifactId>

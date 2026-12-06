@@ -1,8 +1,16 @@
-package com.cym.study;
+package com.cym.study.controller;
 
 import java.util.List;
 import java.util.Set;
 
+import com.cym.study.CaseMaterialQuery;
+import com.cym.study.revord.MaterialSummary;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -14,6 +22,7 @@ import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.core.JacksonException;
 
 @RestController
+@Tag(name = "案件材料", description = "读取 PostgreSQL 合成案件材料并生成结构化摘要")
 public class MaterialSummaryController {
     private static final Set<String> ALLOWED_MATERIALS = Set.of("MAT_A", "MAT_B", "MAT_C");
 
@@ -26,7 +35,16 @@ public class MaterialSummaryController {
     }
 
     @GetMapping("/ai/material-summary")
-    public MaterialSummary summarize(@RequestParam(name = "caseId", defaultValue = "CASE-001") String caseId) {
+    @Operation(summary = "生成案件材料摘要", description = "按固定演示身份 demo-a 查询案件材料，"
+            + "调用 DeepSeek 并校验结构化结果；默认案件为 CASE-001。")
+    @ApiResponse(responseCode = "200", description = "材料摘要",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = MaterialSummary.class)))
+    @ApiResponse(responseCode = "404", description = "案件不存在或不属于当前演示身份",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "502", description = "模型输出解析或字段校验失败",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    public MaterialSummary summarize(@Parameter(description = "合成案件编号", example = "CASE-001")
+            @RequestParam(name = "caseId", defaultValue = "CASE-001") String caseId) {
         // 先查数据库。案件不存在或不属于当前演示身份时，直接返回 404。
         List<String> providedMaterials = caseMaterialQuery.findProvidedMaterials(caseId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "未找到案件"));

@@ -20,6 +20,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
+        <!-- OpenAPI 文档与 Swagger UI，版本由公共父 POM 管理 -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        </dependency>
         <!-- DeepSeek 模型适配与自动配置 -->
         <dependency>
             <groupId>org.springframework.ai</groupId>

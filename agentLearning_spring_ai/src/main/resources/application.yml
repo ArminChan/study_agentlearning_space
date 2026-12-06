@@ -14,3 +14,16 @@ spring:
         model: deepseek-v4-flash
     retry:
       max-attempts: 1
+
+# OpenAPI 文档与 Swagger UI
+springdoc:
+  packages-to-scan: com.cym.study
+  paths-to-match: /ai/**
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
